@@ -59,9 +59,9 @@
               terraform
               awscli2
             ]
-            ++ pkgs.lib.optionals pkgs.stdenv.isLinux linuxDeps;
+            ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux linuxDeps;
 
-          LD_LIBRARY_PATH = pkgs.lib.optionalString pkgs.stdenv.isLinux (
+          LD_LIBRARY_PATH = pkgs.lib.optionalString pkgs.stdenv.hostPlatform.isLinux (
             pkgs.lib.makeLibraryPath linuxDeps
           );
         };
