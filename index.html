@@ -6,7 +6,10 @@
   </head>
   <body style="margin: 0; width: 100vw; height: 100vh">
     <!-- https://trunkrs.dev/assets -->
-    <link data-trunk rel="copy-dir" href="assets" />
+    <!-- Only the .glb models are loaded at runtime; .blend/.obj sources stay out of the build -->
+    <link data-trunk rel="copy-file" href="assets/models/board.glb" data-target-path="assets/models" />
+    <link data-trunk rel="copy-file" href="assets/models/board_collider.glb" data-target-path="assets/models" />
+    <link data-trunk rel="copy-file" href="assets/models/piece.glb" data-target-path="assets/models" />
     <!-- Set display:block to remove scrollbars -->
     <canvas id="bevy-canvas" style="display: block"></canvas>
     <!-- Add a loading bar with will be hidden by the initializer when the wasm finishes loading -->
