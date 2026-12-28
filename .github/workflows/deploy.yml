@@ -18,14 +18,15 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@0c366fd6a839edf440554fa01a7085ccba70ac98 # v6.0.1
 
-      - name: Install Toolchain
-        run: |
-          cargo install --locked trunk
-          rustup target add wasm32-unknown-unknown
+      - name: Install Nix
+        uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+
+      - name: Cache Nix store
+        uses: DeterminateSystems/magic-nix-cache-action@84c0677f58dcedf3b91f8223ce36a9ea5b3c84b7 # v15
 
       - name: Build
         run: |
-          trunk build --release
+          nix develop --command trunk build --release
 
       - name: Login to AWS
         uses: aws-actions/configure-aws-credentials@56d6a583f00f6bad6d19d91d53a7bc3b8143d0e9 # v5.1.1
@@ -35,10 +36,10 @@ jobs:
 
       - name: Sync S3 Bucket
         run: |
-          aws s3 sync ./dist s3://jarpoole-stones --delete
+          nix develop --command aws s3 sync ./dist s3://jarpoole-stones --delete
 
       - name: Invalidate CloudFront cache
         run: |
-          aws cloudfront create-invalidation \
+          nix develop --command aws cloudfront create-invalidation \
             --distribution-id EURO0V9P5Q582 \
             --paths "/*"

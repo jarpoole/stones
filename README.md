@@ -4,9 +4,9 @@ Stack stones to get four-in-a-row
 
 ## Setup
 
+All dependencies are provided by the Nix flake. With [direnv](https://direnv.net/) installed, run `direnv allow` once and the dev shell loads automatically when you enter the directory.
+
 ```bash
-cargo install --locked trunk
-rustup target add wasm32-unknown-unknown
 trunk serve
 ```
 
@@ -30,13 +30,6 @@ trunk serve
 ### Infra
 
 Goal is to stick within the AWS free tier: https://builder.aws.com/content/2x3YIkmiaf7fx3C7b5LZKfVZDw4/understanding-the-aws-free-tier-what-you-can-do-for-dollar0
-
-Install based on https://developer.hashicorp.com/terraform/install
-
-```bash
-brew tap hashicorp/tap
-brew install hashicorp/tap/terraform
-```
 
 ```bash
 aws login
